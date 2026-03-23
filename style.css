@@ -1,0 +1,42 @@
+/* opacity → for smooth fade visibility(Controls transparency level) → for sharp instant change means opacity mean transition slowly and visibility instantly comes and go  */
+.container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: deepskyblue;
+    height: 100vh;
+    gap: 20px;
+}
+span{
+    width: 50px;
+    height: 50px;
+    background-color: black;
+    border-radius: 50%;
+    opacity: 0;
+    animation-name: blinking-dots;
+    animation-duration: 1s;
+    animation-iteration-count: infinite;
+    /* animation: steps(3); */
+
+    /* or animation: dots 1s infinite; */
+}
+
+/* delays */
+span:nth-child(1){   /* 1 dot */
+    animation-delay: 0s;
+}
+span:nth-child(2){    /* 2 dot */
+    animation-delay: 0.33s;
+}
+span:nth-child(3){     /* 3 dot */
+    animation-delay: 0.66s;
+}
+
+@keyframes blinking-dots{      /* time */
+    0%{                     /* time 0% opacity 0 */
+        opacity: 0;
+    }
+    100%{
+        opacity: 1;
+    }
+}
